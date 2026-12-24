@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#131c18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wallety">
+<title>Wallety</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/apple.png">
+<link rel="preload" href="fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alexandria-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <main id="pages">
+    <section class="page entry" id="p-e" aria-label="تسجيل مصروف">
+      <header class="top">
+        <button data-do="account" data-x="cash"><small>الرصيد النقدي</small> <span class="v" id="cash"><bdi id="cash-n"></bdi> <i id="cash-l"></i></span></button>
+        <button data-do="debt" id="debt-b" hidden><small>ذمة الوالدة</small> <span class="v"><bdi id="debt-n"></bdi></span></button>
+      </header>
+      <div class="amount"><output id="amt" dir="ltr" aria-label="المبلغ">0</output><div id="hint"></div></div>
+      <div class="meta">
+        <input type="text" id="item" class="line" aria-label="البند" placeholder="البند، إن وُجد" autocomplete="off" enterkeyhint="done" maxlength="80">
+        <label class="date line"><span></span><input type="date" id="when" aria-label="التاريخ"></label>
+      </div>
+      <div class="chips" id="cats" role="group" aria-label="التصنيف"></div>
+      <div class="pad" id="pad" role="group" aria-label="لوحة الأرقام"></div>
+      <button class="btn" id="save">حفظ المصروف</button>
+    </section>
+    <section class="page" id="p-l" aria-label="السجل" hidden></section>
+    <section class="page" id="p-s" aria-label="الملخص" hidden></section>
+    <section class="page" id="p-a" aria-label="الحسابات" hidden></section>
+  </main>
+  <nav id="nav" aria-label="الصفحات"><span id="mark"></span><button data-do="tab" data-x="e">تسجيل</button><button data-do="tab" data-x="l">السجل</button><button data-do="tab" data-x="s">الملخص</button><button data-do="tab" data-x="a">الحسابات</button></nav>
+  <div id="toast" role="status"></div>
+</div>
+<noscript>يحتاج التطبيق إلى تفعيل JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
